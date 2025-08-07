@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Drishti's Surprise Journey</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      background-color: black;
+    }
+
+    /* Starry background with twinkle */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background: transparent url('https://i.imgur.com/9j6Q9Vq.png') repeat;
+      z-index: 0;
+      animation: twinkle 60s linear infinite;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      from { background-position: 0 0; }
+      to { background-position: 1000px 1000px; }
+    }
+
+    section {
+      height: 100vh;
+      width: 100vw;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      box-sizing: border-box;
+      background: linear-gradient(to top, rgba(10,10,30,0.9), rgba(0,0,0,0.9));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+      color: #fff;
+      z-index: 1;
+    }
+
+    section.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lantern {
+      position: absolute;
+      width: 40px;
+      height: 60px;
+      background: radial-gradient(#ffddb3, #fcbf49);
+      border-radius: 50% 50% 40% 40%;
+      animation: floatLantern 10s linear infinite;
+      opacity: 0.8;
+      z-index: 2;
+    }
+
+    .lantern:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .lantern:nth-child(2) { left: 30%; animation-delay: 3s; }
+    .lantern:nth-child(3) { left: 60%; animation-delay: 6s; }
+    .lantern:nth-child(4) { left: 80%; animation-delay: 1.5s; }
+
+    @keyframes floatLantern {
+      0% { bottom: -10%; transform: translateY(0); }
+      100% { bottom: 110%; transform: translateY(-100vh); }
+    }
+
+    .next-button, .nav-btn {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 1em;
+      background: linear-gradient(145deg, #ff6f91, #ff9671);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 12px #ff6f91, 0 0 24px #ff9671;
+      z-index: 3;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      width: 60%;
+      max-width: 300px;
+      text-align: center;
+      background-color: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid #fff;
+      text-shadow: 0 0 5px #fff;
+      z-index: 3;
+    }
+
+    .letter-container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+      max-width: 600px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      color: #fff;
+      text-shadow: 0 0 6px #ffffff;
+      z-index: 3;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 600px;
+      margin: 20px auto;
+      z-index: 3;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .countdown {
+      font-size: 2.5em;
+      font-weight: bold;
+      background: rgba(255,255,255,0.1);
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(255,255,255,0.3);
+      color: #fff;
+      text-shadow: 0 0 10px #ffffff;
+      z-index: 3;
+    }
+
+    .message, .poem, .riddle, h1, p {
+      color: #fff;
+      text-shadow: 0 0 6px #ffffff, 0 0 14px #8be9fd;
+      font-size: 1.2em;
+      text-align: center;
+      z-index: 3;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <section id="page1" class="active">
+    <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
+    <div class="message">
+      <p>Hey Drishti…</p>
+      <p>Welcome to a secret trail of stars,</p>
+      <p>Made only for the girl who taught the moon how to blush.</p>
+      <p>One page at a time, I’ll show you… that even silence can speak in love.</p>
+    </div>
+    <button class="next-button" onclick="showPage(2)">Next Surprise →</button>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section id="page2">
+    <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
+    <div class="poem">
+      <p>In the hush of every fading light,</p>
+      <p>I whisper your name to the stars each night.</p>
+      <p>Your eyes—two moons I dare not chase,</p>
+      <p>They hold galaxies I long to embrace.</p>
+      <p>If silence could speak, it would sigh your name,</p>
+      <p>In languages only our souls could claim.</p>
+    </div>
+    <button class="next-button" onclick="showPage(3)">Next Surprise →</button>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section id="page3">
+    <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
+    <div class="riddle">
+      <p>"I am not the moon, yet I hold its calm.<br>
+      I am not words, yet I speak in psalms.<br>
+      I see without speaking, I feel without sound,<br>
+      My name is yours, in meaning and bound.<br>
+      Who am I?"</p>
+      <input type="text" id="answer" placeholder="Your answer here..." />
+      <br><br>
+      <button onclick="checkAnswer()">Reveal</button>
+      <div id="secretMessage" style="margin-top: 20px;"></div>
+      <button id="unlockNext" class="next-button hidden" onclick="showPage(4)">Next Surprise →</button>
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section id="page4">
+    <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
+    <div class="letter-container" id="letter"></div>
+    <button id="nextButton" class="nav-btn hidden" onclick="showPage(5)">Next Surprise →</button>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section id="page5">
+    <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
+    <h1>Her Family, Her Home</h1>
+    <p>These are the faces who shaped her world — the smiles that made Drishti who she is.</p>
+    <div class="gallery">
+      <img src="photo1.jpg" alt="Drishti and her mom" />
+      <img src="photo2.jpg" alt="Family gathering" />
+      <img src="photo3.jpg" alt="Laughing moment" />
+      <img src="photo4.jpg" alt="Childhood photo" />
+    </div>
+    <button class="next-button" onclick="showPage(6)">Final Surprise →</button>
+  </section>
+
+  <!-- PAGE 6 -->
+  <section id="page6">
+    <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
+    <div id="countdown" class="countdown"></div>
+    <div id="birthdayMessage" class="hidden">
+      <h1>Happy Birthday Drishti 🎉</h1>
+      <p>Today the world got a little brighter — because you were born.</p>
+    </div>
+  </section>
+
+  <!-- Sound Effect -->
+  <audio id="chimeSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8ee9d872cc.mp3?filename=magical-transition-109277.mp3" preload="auto"></audio>
+
+  <script>
+    const sound = document.getElementById("chimeSound");
+
+    function playSound() {
+      sound.currentTime = 0;
+      sound.play();
+    }
+
+    function showPage(pageNum) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      const nextPage = document.getElementById("page" + pageNum);
+      nextPage.classList.add("active");
+      playSound();
+    }
+
+    function checkAnswer() {
+      const input = document.getElementById("answer").value.toLowerCase();
+      const msg = document.getElementById("secretMessage");
+      const nextBtn = document.getElementById("unlockNext");
+
+      if (input.includes("drishti")) {
+        msg.innerHTML = "Yes. It's you. It's always been you. Not many will get your vibe, but hey rare things are rare for a reason🌸";
+        nextBtn.classList.remove("hidden");
+      } else {
+        msg.innerHTML = "That's not quite it. Try thinking with your heart.";
+      }
+    }
+
+    const letterText = `Dear Drishti,
+
+I've written a hundred letters and deleted ninety-nine.
+Not because the words weren’t right —
+but because none felt worthy of you.
+I would want to show you a letter that I never sent,
+not today though.. On the 31st day🫶`;
+
+    const letterContainer = document.getElementById("letter");
+    const nextButton = document.getElementById("nextButton");
+
+    let index = 0;
+    function typeLetter() {
+      if (index < letterText.length) {
+        letterContainer.innerHTML += letterText.charAt(index);
+        index++;
+        setTimeout(typeLetter, 40);
+      } else {
+        nextButton.classList.remove("hidden");
+      }
+    }
+    window.addEventListener("DOMContentLoaded", typeLetter);
+
+    const countdownElement = document.getElementById("countdown");
+    const birthdayMessage = document.getElementById("birthdayMessage");
+
+    function updateCountdown() {
+      const now = new Date();
+      const birthday = new Date("August 23, 2025 00:00:00");
+      const diff = birthday - now;
+
+      if (diff <= 0) {
+        clearInterval(timer);
+        countdownElement.classList.add("hidden");
+        birthdayMessage.classList.remove("hidden");
+      } else {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s until Drishti’s Day 🎂`;
+      }
+    }
+
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
